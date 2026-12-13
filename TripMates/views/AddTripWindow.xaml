@@ -1,0 +1,69 @@
+﻿<Window x:Class="TripMates.Views.AddTripWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Manage Trip"
+        Height="580"
+        Width="500"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="#F4F6FA">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="30">
+
+            <TextBlock Text="Trip Details"
+                       FontSize="27"
+                       FontWeight="Bold"
+                       Foreground="#17243A"
+                       Margin="0,0,0,20"/>
+
+            <TextBlock Text="Trip Name"/>
+            <TextBox x:Name="NameBox"
+                     Height="35"
+                     Margin="0,5,0,15"
+                     Padding="8"/>
+
+            <TextBlock Text="Destination"/>
+            <TextBox x:Name="DestinationBox"
+                     Height="35"
+                     Margin="0,5,0,15"
+                     Padding="8"/>
+
+            <TextBlock Text="Start Date"/>
+            <DatePicker x:Name="StartDatePicker"
+                        Height="35"
+                        Margin="0,5,0,15"/>
+
+            <TextBlock Text="End Date"/>
+            <DatePicker x:Name="EndDatePicker"
+                        Height="35"
+                        Margin="0,5,0,15"/>
+
+            <TextBlock Text="Budget (CAD)"/>
+            <TextBox x:Name="BudgetBox"
+                     Height="35"
+                     Margin="0,5,0,25"
+                     Padding="8"/>
+
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right">
+
+                <Button Content="Cancel"
+                        Width="100"
+                        Height="38"
+                        Margin="0,0,10,0"
+                        Click="CancelButton_Click"/>
+
+                <Button Content="Save Trip"
+                        Width="120"
+                        Height="38"
+                        Background="#2864C5"
+                        Foreground="White"
+                        FontWeight="Bold"
+                        Click="SaveButton_Click"/>
+
+            </StackPanel>
+
+        </StackPanel>
+    </ScrollViewer>
+</Window>

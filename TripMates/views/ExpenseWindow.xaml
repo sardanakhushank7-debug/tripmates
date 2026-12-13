@@ -1,0 +1,166 @@
+<Window x:Class="TripMates.Views.ExpenseWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Trip Expenses"
+        Height="620"
+        Width="850"
+        WindowStartupLocation="CenterOwner"
+        Background="#F4F6FA">
+
+    <Grid Margin="25">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,20">
+            <TextBlock Text="Expense Manager"
+                       FontSize="28"
+                       FontWeight="Bold"
+                       Foreground="#17243A"/>
+
+            <TextBlock x:Name="TripNameText"
+                       Foreground="#718096"
+                       Margin="0,5"/>
+        </StackPanel>
+
+        <!-- Budget summary -->
+        <Border Grid.Row="1"
+                Background="#E6EEFC"
+                CornerRadius="10"
+                Padding="15"
+                Margin="0,0,0,20">
+
+            <UniformGrid Columns="3">
+                <StackPanel>
+                    <TextBlock Text="TRIP BUDGET"
+                               FontWeight="Bold"
+                               Foreground="#45658F"/>
+                    <TextBlock x:Name="BudgetText"
+                               FontSize="20"
+                               FontWeight="Bold"
+                               Foreground="#214C91"/>
+                </StackPanel>
+
+                <StackPanel>
+                    <TextBlock Text="SPENT"
+                               FontWeight="Bold"
+                               Foreground="#45658F"/>
+                    <TextBlock x:Name="SpentText"
+                               FontSize="20"
+                               FontWeight="Bold"
+                               Foreground="#C94545"/>
+                </StackPanel>
+
+                <StackPanel>
+                    <TextBlock Text="REMAINING"
+                               FontWeight="Bold"
+                               Foreground="#45658F"/>
+                    <TextBlock x:Name="RemainingText"
+                               FontSize="20"
+                               FontWeight="Bold"
+                               Foreground="#159A78"/>
+                </StackPanel>
+            </UniformGrid>
+        </Border>
+
+        <!-- Expense entry and history -->
+        <Grid Grid.Row="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0"
+                    Background="White"
+                    CornerRadius="10"
+                    Padding="15"
+                    Margin="0,0,0,15">
+
+                <StackPanel>
+                    <TextBlock Text="Add Expense"
+                               FontSize="18"
+                               FontWeight="Bold"
+                               Margin="0,0,0,10"/>
+
+                    <UniformGrid Columns="2">
+                        <StackPanel Margin="0,0,10,8">
+                            <TextBlock Text="Category"/>
+                            <ComboBox x:Name="CategoryBox"
+                                      Height="32">
+                                <ComboBoxItem Content="Accommodation"/>
+                                <ComboBoxItem Content="Transportation"/>
+                                <ComboBoxItem Content="Food"/>
+                                <ComboBoxItem Content="Activities"/>
+                                <ComboBoxItem Content="Shopping"/>
+                                <ComboBoxItem Content="Other"/>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <StackPanel Margin="10,0,0,8">
+                            <TextBlock Text="Amount (CAD)"/>
+                            <TextBox x:Name="AmountBox"
+                                     Height="32"
+                                     Padding="5"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.ColumnSpan="2"
+                                    Margin="0,0,0,8">
+                            <TextBlock Text="Description"/>
+                            <TextBox x:Name="DescriptionBox"
+                                     Height="32"
+                                     Padding="5"/>
+                        </StackPanel>
+                    </UniformGrid>
+
+                    <Button Content="+ Add Expense"
+                            Height="35"
+                            Width="130"
+                            HorizontalAlignment="Right"
+                            Background="#2864C5"
+                            Foreground="White"
+                            Click="AddExpenseButton_Click"/>
+                </StackPanel>
+            </Border>
+
+            <DataGrid Grid.Row="1"
+                      x:Name="ExpensesGrid"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      CanUserAddRows="False"
+                      RowHeight="35">
+
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Category"
+                                        Binding="{Binding Category}"
+                                        Width="*"/>
+
+                    <DataGridTextColumn Header="Description"
+                                        Binding="{Binding Description}"
+                                        Width="*"/>
+
+                    <DataGridTextColumn Header="Amount"
+                                        Binding="{Binding Amount, StringFormat={}{0:C}}"
+                                        Width="*"/>
+
+                    <DataGridTextColumn Header="Date"
+                                        Binding="{Binding Date, StringFormat={}{0:MMM dd, yyyy}}"
+                                        Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+
+        <Button Grid.Row="3"
+                Content="Delete Selected Expense"
+                Height="35"
+                Width="190"
+                HorizontalAlignment="Right"
+                Margin="0,15,0,0"
+                Background="#C94545"
+                Foreground="White"
+                Click="DeleteExpenseButton_Click"/>
+
+    </Grid>
+</Window>
